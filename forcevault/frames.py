@@ -24,6 +24,24 @@ class Frames:
                 self.end = stream.tell()
         return records
 
+    def scan_from(self, offset):
+        """Return complete journal frames strictly after ``offset``.
+
+        A torn frame at the end of the file (for example the prefix left by
+        an interrupted write) is ignored, so short records never take
+        effect. ``offset`` must be the end of a previously scanned prefix.
+        """
+        records = []
+        with self.path.open('rb') as stream:
+            stream.seek(offset)
+            while True:
+                record = codec.decode(stream)
+                if record is None:
+                    break
+                records.append(record)
+                self.end = stream.tell()
+        return records
+
     def append(self, record, *, short_after=None):
         frame = codec.encode(record)
         with self.path.open('r+b', buffering=0) as stream:

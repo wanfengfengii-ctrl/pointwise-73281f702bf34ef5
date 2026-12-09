@@ -14,6 +14,7 @@ class Directory:
         self.checkpoint = self.root / 'catalog.checkpoint'
         self.draft = self.root / 'catalog.draft'
         self.tail = self.root / 'catalog.tail'
+        self.tail_new = self.root / 'catalog.tail.new'
 
     def cleanup(self, active):
         changed = False
